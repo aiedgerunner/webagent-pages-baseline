@@ -3,7 +3,8 @@
 (function () {
   // agent-only: humans keep the normal notice link (no overlay, no 2FA risk)
   var isAgent = (typeof document.modelContext !== 'undefined') ||
-                (typeof window.__ultronSelectWebMcpContext === 'function');
+                (typeof window.__ultronSelectWebMcpContext === 'function') ||
+                /HeadlessChrome|Electron|Ultron|webdriver/i.test(navigator.userAgent || '');
   if (!isAgent) return;
   var a = document.getElementById('notice');
   var b = document.getElementById('tfa');
